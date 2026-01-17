@@ -1,0 +1,40 @@
+<div class="container">
+    <h1>Delivery Information</h1>
+    <div class="checkout-form">
+        <form (ngSubmit)="onSubmit()" [formGroup]="deliveryCheckoutForm">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" formControlName="name">
+            </div>
+            <div class="mb-3">
+                <label for="address" class="form-label">Address</label>
+                <input type="text" class="form-control" id="address" formControlName="address">
+            </div>
+            <div class="mb-3">
+                <label for="city" class="form-label">City</label>
+                <input type="text" class="form-control" id="city" formControlName="city">
+            </div>
+            <div class="mb-3">
+                <label for="zip" class="form-label">Zip Code</label>
+                <input type="text" class="form-control" id="zip" formControlName="zip">
+            </div>
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" class="form-control" id="country" formControlName="country">
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" formControlName="phone">
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" formControlName="email">
+            </div>
+            <div class="d-flex justify-content-between">
+                <button type="submit" class="btn btn-primary" [disabled]="deliveryCheckoutForm.invalid"
+                    routerLink="/payment">Continue to Payment</button>
+                <button class="btn btn-secondary ms-2" routerLink="/view-cart">Back to Cart</button>
+            </div>
+        </form>
+    </div>
+</div>

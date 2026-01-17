@@ -1,0 +1,28 @@
+<div class="page-wrapper">
+    <div class="card product-card shadow-sm">
+        <img [src]="productDetails.images?.[0]" class="card-img-top product-img" [alt]="productDetails.title" />
+
+        <div class="card-body">
+            <h4 class="card-title mb-2">{{ productDetails.title }}</h4>
+
+            <p class="card-text text-muted mb-3">
+                {{ productDetails.description }}
+            </p>
+
+            <ul class="list-unstyled small mb-4">
+                <li><strong>Status:</strong> {{ productDetails.availabilityStatus }}</li>
+                <li><strong>Return:</strong> {{ productDetails.returnPolicy }}</li>
+                <li><strong>Warranty:</strong> {{ productDetails.warrantyInformation }}</li>
+            </ul>
+
+            <div class="d-flex gap-2">
+                <a class="btn btn-outline-secondary w-50" routerLink="/home">
+                    ← Back
+                </a>
+                <button class="btn btn-primary w-50" appAddToCartBtn>
+                    Add To Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

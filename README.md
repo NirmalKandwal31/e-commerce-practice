@@ -25,3 +25,19 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+GET /products
+
+GET /products/{id}
+
+GET /products/categories
+
+GET /carts
+
+POST /products → product add
+
+PUT /products/:id → product update
+
+DELETE /products/:id → product delete
+
+POST /carts → cart create

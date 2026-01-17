@@ -1,0 +1,43 @@
+<!-- src/app/pages/login/login.component.html -->
+<div class="container my-5" style="max-width: 520px;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h3 class="mb-2">Login</h3>
+            <p class="text-muted mb-4">Login to continue to checkout and admin pages.</p>
+
+            <div *ngIf="errorMsg" class="alert alert-danger py-2">
+                {{ errorMsg }}
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+                <div class="mb-3">
+                    <label class="form-label" for="username">Username</label>
+                    <input id="username" type="text" class="form-control" formControlName="username" />
+                    <small class="text-danger" *ngIf="form.controls.username.touched && form.controls.username.invalid">
+                        Username is required
+                    </small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label" for="password">Password</label>
+                    <input id="password" type="password" class="form-control" formControlName="password" />
+                    <small class="text-danger" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+                        Password is required (min 4 chars)
+                    </small>
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit" [disabled]="loading">
+                    {{ loading ? 'Logging in...' : 'Login' }}
+                </button>
+
+                <button class="btn btn-outline-secondary w-100 mt-2" type="button" (click)="fillDemoUser()">
+                    Fill demo credentials
+                </button>
+
+                <div class="text-center mt-3">
+                    <a routerLink="/home" class="text-decoration-none">Continue as guest</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

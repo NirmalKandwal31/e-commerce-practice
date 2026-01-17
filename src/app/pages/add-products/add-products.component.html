@@ -1,0 +1,77 @@
+<!-- add-products.component.html (UPDATED markup for nicer layout) -->
+<div class="page-wrap">
+    <div class="card form-card">
+        <div class="card-header">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    <h2 class="title">Add New Product</h2>
+                    <p class="subtitle">Fill the details below to publish a new product.</p>
+                </div>
+                <span class="badge-soft">🛡️ Admin Only</span>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <form (ngSubmit)="onSubmit($event)" [formGroup]="productForm">
+                <div class="grid">
+                    <!-- Title -->
+                    <div>
+                        <label for="productTitle" class="form-label">Product Title</label>
+                        <input type="text" class="form-control" id="productTitle" placeholder="e.g. iPhone 15 Pro"
+                            formControlName="title" [ngClass]="{'is-invalid': inValidControl('title')}" />
+                        <div class="error" *ngIf="inValidControl('title')">Title is required.</div>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label for="productCategory" class="form-label">Product Category</label>
+                        <select id="productCategory" formControlName="category" class="form-select"
+                            [ngClass]="{'is-invalid': inValidControl('category')}">
+                            <option value="" disabled>Select a category</option>
+                            <option *ngFor="let category of categories" [value]="category.slug">
+                                {{ category.name }}
+                            </option>
+                        </select>
+                        <div class="error" *ngIf="inValidControl('category')">Category is required.</div>
+                    </div>
+
+                    <!-- Price -->
+                    <div>
+                        <label for="productPrice" class="form-label">Product Price</label>
+                        <input type="number" class="form-control" id="productPrice" placeholder="e.g. 199.99"
+                            formControlName="price" [ngClass]="{'is-invalid': inValidControl('price')}" />
+                        <div class="error" *ngIf="inValidControl('price')">Price is required.</div>
+                        <div class="hint">Use numeric value only.</div>
+                    </div>
+
+                    <!-- Image -->
+                    <div>
+                        <label for="productImage" class="form-label">Product Image URL</label>
+                        <input type="text" class="form-control" id="productImage" placeholder="https://..."
+                            formControlName="image" [ngClass]="{'is-invalid': inValidControl('image')}" />
+                        <div class="error" *ngIf="inValidControl('image')">Image URL is required.</div>
+                        <div class="hint">Paste a direct image link.</div>
+                    </div>
+
+                    <!-- Description (full width) -->
+                    <div style="grid-column: 1 / -1;">
+                        <label for="productDescription" class="form-label">Product Description</label>
+                        <textarea class="form-control" id="productDescription" rows="4"
+                            placeholder="Write a short description..." formControlName="description"
+                            [ngClass]="{'is-invalid': inValidControl('description')}"></textarea>
+                        <div class="error" *ngIf="inValidControl('description')">Description is required.</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn btn-outline-secondary" routerLink="/home">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">
+                        Add Product
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
